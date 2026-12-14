@@ -19,8 +19,6 @@
   - Every token records its line and column, so the parser and interpreter can say exactly where an error is.
   - It already sorted bad input into clear error categories (invalid character, illegal number format, invalid operator).
   - Its regular expressions had been checked against its DFAs by `dfa_check.py` (0 mismatches), so we trusted the token definitions.
-- Changes for Project 3: added `lex()` (drops comments, appends EOF, raises `LexicalError` with every error).
-  Token regexes unchanged. See report section 2.1.
 
 ## Working agreements
 - Version control: [GitHub repo URL]; one branch per feature; commit messages say what changed and why.
