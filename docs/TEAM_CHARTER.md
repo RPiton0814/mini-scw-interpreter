@@ -23,12 +23,12 @@
 ## Working agreements
 - Version control: https://github.com/RPiton0814/mini-scw-interpreter; one branch per feature; commit messages say what changed and why.
 - Definition of done: `python3 run_tests.py` passes, and a teammate has reviewed the change.
-- If someone is blocked for more than [24 h], they post in [channel]; disagreements are settled at the next check-in.
+- If someone is blocked for more than [24 h], they post in docs*************disagreements are settled at the next check-in.
 
 ## Contribution / change history
 Contribution evidence comes from the commit history at https://github.com/RPiton0814/mini-scw-interpreter. If you are not using git,
 keep a dated log here: date, member, what changed (files/tests), and who reviewed it.
 
-| Date | Member | Change | Reviewed by |
+| Date | Who | Change | Reviewed by |
 |---|---|---|---|
-| | | | |
+| 2026-12-14 | Claude (AI assistant), committed by Rod | Added the initial project: Project 2 lexer integration (`lex()`), recursive-descent parser, interpreter, 22 tests and test runner, team report, parse-tree diagrams (commit `9d299eb`) | [team members] |
