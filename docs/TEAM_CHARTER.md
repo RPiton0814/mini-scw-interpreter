@@ -21,12 +21,12 @@
   - Its regular expressions had been checked against its DFAs by `dfa_check.py` (0 mismatches), so we trusted the token definitions.
 
 ## Working agreements
-- Version control: [GitHub repo URL]; one branch per feature; commit messages say what changed and why.
+- Version control: https://github.com/RPiton0814/mini-scw-interpreter; one branch per feature; commit messages say what changed and why.
 - Definition of done: `python3 run_tests.py` passes, and a teammate has reviewed the change.
 - If someone is blocked for more than [24 h], they post in [channel]; disagreements are settled at the next check-in.
 
 ## Contribution / change history
-Contribution evidence comes from the commit history at [repo URL]. If you are not using git,
+Contribution evidence comes from the commit history at https://github.com/RPiton0814/mini-scw-interpreter. If you are not using git,
 keep a dated log here: date, member, what changed (files/tests), and who reviewed it.
 
 | Date | Member | Change | Reviewed by |
