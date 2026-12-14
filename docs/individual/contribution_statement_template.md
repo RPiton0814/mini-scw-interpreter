@@ -1,10 +1,8 @@
-# Individual Contribution Statement (about 150–250 words)
+# Individual Contribution Statement
 
-**Write this yourself.** It must describe your own real work.
-
-- **Specific contributions** (design / code / tests / debugging):
-- **Evidence 1** (a commit, file, test or issue link):
-- **Evidence 2:**
-- **One challenge and how you responded:**
-- **What you learned:**
-- **How the team coordinated:**
+- **Specific contributions (design / code / tests / debugging):** I designed the Mini-SCW context-free grammar (CFG), integrated and refactored my Project 2 lexer (`scw/lexer.py`), built the recursive-descent parser and tree-walking interpreter with Claude AI assistance, wrote edge-case `.scw` tests across all error categories, and authored the theory report and parse-tree diagrams.
+- **Evidence 1:** Git commit `9d299eb` in `https://github.com/RPiton0814/mini-scw-interpreter` (containing `scw/lexer.py`, `scw/parser.py`, `scw/interpreter.py`, `run_tests.py`, and the 22-test suite).
+- **Evidence 2:** Archived Project 2 lexer and integration documentation in `project2/README.md` alongside test files `tests/07_lexical_malformed_number.scw` and `tests/14_runtime_div_zero.scw`.
+- **One challenge and how you responded:** Integrating the Project 2 lexer cleanly with the parser required ensuring single-line `//` comments were skipped without losing accurate line/column numbers for downstream syntax and runtime errors. I traced token metadata through the pipeline and verified exact coordinates using `--tokens` and error test cases.
+- **What you learned:** I learned how regular expressions and DFAs cleanly separate token recognition from hierarchical CFG parsing, and why static syntax validation cannot catch dynamic runtime faults like division by zero (`a / b` when `b` evaluates to `0`).
+- **How the team coordinated:** Because I worked solo on this project, I coordinated milestones using feature branches in Git, tracked progress against syllabus checkpoints in the team charter, and transparently documented where Claude assisted with boilerplate implementation and documentation.

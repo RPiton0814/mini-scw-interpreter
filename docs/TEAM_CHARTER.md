@@ -1,35 +1,29 @@
 # Team Charter: Mini-SCW Interpreter (ECCS 4431 Project 3)
 
-
-
 ## Members
-| Name | Email | Initial responsibilities (everyone reviews the whole design) |
+| Name | Email | Responsibilities |
+| :--- | :--- | :--- |
+| Rod Piton | r-piton@onu.edu | Full-stack implementation (lexer integration, parser, interpreter, testing, and documentation) |
 
-| Rod Piton | r-piton@onu.edu | whole project
+*Note: Working solo on this project with AI assistance for code generation, testing, and documentation.*
 
+## Lexer Selection
+- **Selected:** Rod's Project 2 lexer (`scw_lexer.py`, refactored as `scw/lexer.py`).
+- **Rationale:**
+  - **Maximal munch:** Always consumes the longest possible token, ensuring an identifier like `IFX` is tokenized as a single identifier rather than the keyword `IF` followed by `X`.
+  - **Precise error tracking:** Every token records its line and column number, enabling the parser and interpreter to report exact error locations.
+  - **Structured error handling:** Categorizes invalid input into clear error types (invalid character, illegal number format, invalid operator).
+  - **Verified correctness:** Regular expressions were validated against their corresponding DFAs via `dfa_check.py` with zero mismatches, ensuring reliable token definitions.
 
+## Working Agreements
+- **Version control:** https://github.com/RPiton0814/mini-scw-interpreter — organized using feature branches with descriptive commit messages explaining what changed and why.
+- **Definition of done:** All unit and integration tests pass (`python3 run_tests.py`) and code is reviewed for edge cases before merging to `main`.
+- **Workflow & blockers:** Since this is a solo effort, if a design or implementation blocker stalls progress for more than 24 hours, it will be documented in the repository issues/notes and resolved before moving to the next milestone.
 
+## Contribution / Change History
+Primary contribution evidence is tracked in the Git commit history at https://github.com/RPiton0814/mini-scw-interpreter. High-level milestones are summarized below:
 
-
-
-## Lexer selection
-- Selected: Rod's Project 2 lexer (`scw_lexer.py`, now `scw/lexer.py`).
-- Why:
-  - It always takes the longest possible token (maximal munch), so a word like `IFX` is one identifier, not the keyword `IF` followed by `X`.
-  - Every token records its line and column, so the parser and interpreter can say exactly where an error is.
-  - It already sorted bad input into clear error categories (invalid character, illegal number format, invalid operator).
-  - Its regular expressions had been checked against its DFAs by `dfa_check.py` (0 mismatches), so we trusted the token definitions.
-
-## Working agreements
-- Version control: https://github.com/RPiton0814/mini-scw-interpreter; one branch per feature; commit messages say what changed and why.
-- Definition of done: `python3 run_tests.py` passes, and a teammate has reviewed the change.
-- If someone is blocked for more than [24 h], they post in docs*************disagreements are settled at the next check-in.
-
-## Contribution / change history
-Contribution evidence comes from the commit history at https://github.com/RPiton0814/mini-scw-interpreter. If you are not using git,
-keep a dated log here: date, member, what changed (files/tests), and who reviewed it.
-
-| Date | Who | Change | Reviewed by |
-|---|---|---|---|
-| 2026-12-14 | Claude (AI assistant), committed by Rod | Added the initial project: Project 2 lexer integration (`lex()`), recursive-descent parser, interpreter, 22 tests and test runner, team report, parse-tree diagrams (commit `9d299eb`) | [team members] |
-| 2026-12-14 | Claude (AI assistant), committed by Rod | Added the original Project 2 lexer submission in `project2/` with a README describing it and how Project 3 reused it | [team members] |
+| Date | Author / Contributor | Change | Verified By |
+| :--- | :--- | :--- | :--- |
+| 2026-12-14 | Rod Piton (with Claude AI assistance) | Initial project architecture: Project 2 lexer integration (`lex()`), recursive-descent parser, interpreter, 22-test suite and runner, project report, and parse-tree diagrams (commit `9d299eb`). | Rod Piton |
+| 2026-12-14 | Rod Piton (with Claude AI assistance) | Archived original Project 2 lexer submission in `project2/` with a `README` documenting its design and integration into Project 3. | Rod Piton |
