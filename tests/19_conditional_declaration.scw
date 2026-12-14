@@ -1,0 +1,11 @@
+// PURPOSE: Assumption - global scope plus runtime declaration checks. A variable
+//          declared only in the branch that does NOT run does not exist afterwards.
+// PREDICT: 'flag' is 0, so the ELSE branch runs and 'bonus' is never declared;
+//          PRINT bonus on line 11 is a runtime error (after 0 is printed).
+// EXPECT-EXIT: 3
+// EXPECT-STDOUT: 0
+// EXPECT-ERROR: line 11, col 7: use of undeclared variable 'bonus'
+INTEGER flag = 0;
+IF (flag == 1) { INTEGER bonus = 50; } ELSE { PRINT flag; }
+// bonus would exist here only if the IF branch had run
+PRINT bonus;

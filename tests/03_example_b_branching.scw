@@ -1,0 +1,11 @@
+// PURPOSE: Handout Example B - IF with a true condition runs the IF block only.
+// PREDICT: total == 6 is true, so 6 is printed and the ELSE block (PRINT 0) is skipped.
+// EXPECT-EXIT: 0
+// EXPECT-STDOUT: 6
+INTEGER count = 0;
+INTEGER total = 6;
+IF (total == 6) {
+    PRINT total;
+} ELSE {
+    PRINT 0;
+}

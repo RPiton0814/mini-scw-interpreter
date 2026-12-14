@@ -1,0 +1,24 @@
+// PURPOSE: Control flow + nested expressions together - IF/ELSE nested three deep inside
+//          a WHILE loop, with conditions that compare parenthesized arithmetic. Classifies
+//          1..6 as: multiple of 6 -> 600, even -> 200, multiple of 3 -> 300, else the number.
+// PREDICT: 1, 200, 300, 200, 5, 600
+// EXPECT-EXIT: 0
+// EXPECT-STDOUT: 1
+// EXPECT-STDOUT: 200
+// EXPECT-STDOUT: 300
+// EXPECT-STDOUT: 200
+// EXPECT-STDOUT: 5
+// EXPECT-STDOUT: 600
+INTEGER i = 1;
+WHILE (i <= 6) {
+    IF (i - (i / 6) * 6 == 0) {
+        PRINT 600;
+    } ELSE {
+        IF ((i - (i / 2) * 2) == 0) {
+            PRINT 200;
+        } ELSE {
+            IF (i - ((i / 3) * 3) == 0) { PRINT 300; } ELSE { PRINT i; }
+        }
+    }
+    i = i + 1;
+}

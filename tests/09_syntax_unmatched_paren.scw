@@ -1,0 +1,6 @@
+// PURPOSE: Syntax failure - unmatched parenthesis inside a nested expression.
+// PREDICT: syntax error naming the '(' that was never closed (line 5, col 17).
+// EXPECT-EXIT: 2
+// EXPECT-ERROR: missing ')' to match '(' at line 5, col 17
+INTEGER y = 2 * ((3 + 4) * 5;
+PRINT y;

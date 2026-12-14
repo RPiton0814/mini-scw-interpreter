@@ -1,0 +1,23 @@
+// PURPOSE: Boundary/implementation limit - very large integers.
+//          Python integers have no fixed size (no overflow at 2^63), so 10^(2^13),
+//          a number with 8193 digits, is computed exactly.
+// PREDICT: prints 10^16 = 10000000000000000 (beyond 32-bit range), then a 8193-digit number.
+// EXPECT-EXIT: 0
+// EXPECT-STDOUT: 10000000000000000
+// EXPECT-STDOUT-LEN: 8193
+INTEGER x = 10;
+x = x * x;
+x = x * x;
+x = x * x;
+x = x * x;
+PRINT x;
+x = x * x;
+x = x * x;
+x = x * x;
+x = x * x;
+x = x * x;
+x = x * x;
+x = x * x;
+x = x * x;
+x = x * x;
+PRINT x;

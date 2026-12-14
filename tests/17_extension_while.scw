@@ -1,0 +1,16 @@
+// PURPOSE: Extension - WHILE loops (not required by the core subset), used to
+//          compute 5! and to show a loop whose condition is false at the start.
+// PREDICT: prints 120, then 0 (the second loop body never runs).
+// EXPECT-EXIT: 0
+// EXPECT-STDOUT: 120
+// EXPECT-STDOUT: 0
+INTEGER i = 1;
+INTEGER fact = 1;
+WHILE (i <= 5) {
+    fact = fact * i;
+    i = i + 1;
+}
+PRINT fact;
+INTEGER k = 0;
+WHILE (k > 0) { k = k - 1; }
+PRINT k;

@@ -1,0 +1,7 @@
+// PURPOSE: Lexical failure - an unknown character.
+// PREDICT: the lexer rejects '$' on line 6; nothing runs, so line 5's PRINT 1 produces NO output.
+// EXPECT-EXIT: 1
+// EXPECT-ERROR: Invalid character: '$'
+PRINT 1;
+INTEGER $price = 10;
+PRINT 2;

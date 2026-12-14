@@ -1,0 +1,5 @@
+// PURPOSE: Handout Example A - precedence (* before +) and parentheses, all on one line.
+// PREDICT: x + 3 * (y + 1) = 4 + 3 * 3 = 13.
+// EXPECT-EXIT: 0
+// EXPECT-STDOUT: 13
+INTEGER x = 4;INTEGER y = 2;INTEGER answer = x + 3 * (y + 1);PRINT answer;// Expected output: 13

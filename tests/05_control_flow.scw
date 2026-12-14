@@ -1,0 +1,31 @@
+// PURPOSE: Control flow - IF true, IF false (ELSE runs), nested IF/ELSE, all six
+//          comparison operators, expressions on both sides of a condition, and a
+//          variable declared inside a block being global.
+// PREDICT: 1, 20, 300, then 1 1 1 1 1 1 for the six comparisons, then 99.
+// EXPECT-EXIT: 0
+// EXPECT-STDOUT: 1
+// EXPECT-STDOUT: 20
+// EXPECT-STDOUT: 300
+// EXPECT-STDOUT: 1
+// EXPECT-STDOUT: 1
+// EXPECT-STDOUT: 1
+// EXPECT-STDOUT: 1
+// EXPECT-STDOUT: 1
+// EXPECT-STDOUT: 1
+// EXPECT-STDOUT: 99
+INTEGER n = 5;
+IF (n > 0) { PRINT 1; } ELSE { PRINT 2; }            // true  -> 1
+IF (n < 0) { PRINT 10; } ELSE { PRINT 20; }          // false -> 20
+IF (n * 2 >= 10) {                                   // nested IF
+    IF (n - 5 != 0) { PRINT 100; } ELSE {
+        IF (n / 2 == 2) { PRINT 300; } ELSE { PRINT 400; }
+    }
+} ELSE { PRINT 500; }
+IF (n == 5)  { PRINT 1; } ELSE { PRINT 0; }
+IF (n != 4)  { PRINT 1; } ELSE { PRINT 0; }
+IF (n < 6)   { PRINT 1; } ELSE { PRINT 0; }
+IF (n > 4)   { PRINT 1; } ELSE { PRINT 0; }
+IF (n <= 5)  { PRINT 1; } ELSE { PRINT 0; }
+IF (n >= 5)  { PRINT 1; } ELSE { PRINT 0; }
+IF (n == 5) { INTEGER inside = 99; } ELSE { }        // empty ELSE block is allowed
+PRINT inside;                                        // global scope: still visible

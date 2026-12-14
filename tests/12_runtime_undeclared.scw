@@ -1,0 +1,9 @@
+// PURPOSE: Semantic/runtime failure - using an undeclared variable.
+// PREDICT: 7 is printed, then a runtime error for 'totl' (a typo for 'total').
+//          The program is syntactically valid, so it starts running.
+// EXPECT-EXIT: 3
+// EXPECT-STDOUT: 7
+// EXPECT-ERROR: use of undeclared variable 'totl'
+INTEGER total = 7;
+PRINT total;
+PRINT totl + 1;

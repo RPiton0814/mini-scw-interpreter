@@ -1,0 +1,2 @@
+// Parse-tree example 1: precedence and parentheses
+INTEGER answer = x + 3 * (y + 1);

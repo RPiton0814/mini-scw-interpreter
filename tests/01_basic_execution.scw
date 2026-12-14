@@ -1,0 +1,12 @@
+// PURPOSE: Basic execution - declarations, assignment, PRINT, statements run top to bottom.
+// PREDICT: prints 5, then 12 after reassignment, then 17 (a + b uses the updated a).
+// EXPECT-EXIT: 0
+// EXPECT-STDOUT: 5
+// EXPECT-STDOUT: 12
+// EXPECT-STDOUT: 17
+INTEGER a = 5;
+INTEGER b = a;
+PRINT a;
+a = 12;
+PRINT a;
+PRINT a + b;

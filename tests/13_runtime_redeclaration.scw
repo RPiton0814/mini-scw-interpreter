@@ -1,0 +1,11 @@
+// PURPOSE: Semantic/runtime failure - redeclaring an existing variable, including
+//          from inside a block (blocks do not create a new scope).
+// PREDICT: prints 1, then a redeclaration error on line 10.
+// EXPECT-EXIT: 3
+// EXPECT-STDOUT: 1
+// EXPECT-ERROR: line 10, col 5: redeclaration of variable 'x'
+INTEGER x = 1;
+PRINT x;
+IF (x == 1) {
+    INTEGER x = 2;
+} ELSE { }

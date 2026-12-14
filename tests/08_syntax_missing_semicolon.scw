@@ -1,0 +1,7 @@
+// PURPOSE: Syntax failure - missing semicolon.
+// PREDICT: syntax error pointing at the end of line 6, not at 'PRINT' on line 7.
+//          Every token is valid, so the lexer accepts the file; only the parser can reject it.
+// EXPECT-EXIT: 2
+// EXPECT-ERROR: line 6, col 15: missing ';'
+INTEGER x = 10
+PRINT x;

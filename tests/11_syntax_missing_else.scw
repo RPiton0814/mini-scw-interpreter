@@ -1,0 +1,8 @@
+// PURPOSE: Syntax failure - IF without ELSE (ELSE is required in the core subset),
+//          checked before anything runs, so PRINT 1 on line 5 produces no output.
+// PREDICT: syntax error at 'PRINT' on line 7: expected 'ELSE'.
+// EXPECT-EXIT: 2
+// EXPECT-ERROR: expected 'ELSE' after the IF block
+PRINT 1;
+IF (1 < 2) { PRINT 2; }
+PRINT 3;

@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""
+Run every tests/*.scw program and compare it with the expectations written in
+its header comments.  Writes test_results.md and prints a summary.
+
+Header lines understood (they are ordinary // comments, so SCW ignores them):
+    // PURPOSE: ...              what the test is for
+    // PREDICT: ...              predicted behaviour, in words
+    // ARGS: ...                 extra command-line arguments for scw_run.py
+    // EXPECT-EXIT: n            0 ok, 1 lexical, 2 syntax, 3 runtime, 4 step limit
+    // EXPECT-STDOUT: line       one per expected output line, in order
+    // EXPECT-STDOUT-LEN: n      instead of the text: the output line has n characters
+    // EXPECT-ERROR: text        text that must appear in the error message
+
+Usage:  python3 run_tests.py
+"""
+
+import glob
+import os
+import shlex
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+EXIT_NAMES = {0: "success", 1: "lexical error", 2: "syntax error",
+              3: "runtime error", 4: "safety step limit", 5: "file error"}
+
+
+def read_header(path):
+    h = {"PURPOSE": [], "PREDICT": [], "ARGS": "", "EXPECT-EXIT": 0,
+         "EXPECT-STDOUT": [], "EXPECT-ERROR": []}
+    last = None
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            s = line.strip()
+            if not s.startswith("//"):
+                continue
+            body = s[2:].strip()
+            key, sep, val = body.partition(":")
+            if sep and key in h or key == "EXPECT-STDOUT-LEN":
+                val = val.strip()
+                if key == "EXPECT-EXIT":
+                    h[key] = int(val)
+                elif key == "EXPECT-STDOUT-LEN":
+                    h["EXPECT-STDOUT"].append(("LEN", int(val)))
+                elif key == "ARGS":
+                    h[key] = val
+                elif key in ("EXPECT-STDOUT", "EXPECT-ERROR"):
+                    h[key].append(val)
+                else:
+                    h[key].append(val)
+                last = key
+            elif last in ("PURPOSE", "PREDICT") and body:
+                h[last].append(body)       # continuation line
+            else:
+                last = None
+    return h
+
+
+def check(h, code, out_lines, err):
+    problems = []
+    if code != h["EXPECT-EXIT"]:
+        problems.append(f"exit {code} ({EXIT_NAMES.get(code)}), expected "
+                        f"{h['EXPECT-EXIT']} ({EXIT_NAMES.get(h['EXPECT-EXIT'])})")
+    exp = h["EXPECT-STDOUT"]
+    if len(out_lines) != len(exp):
+        problems.append(f"{len(out_lines)} output line(s), expected {len(exp)}")
+    for i, (got, want) in enumerate(zip(out_lines, exp), 1):
+        if isinstance(want, tuple):
+            if len(got) != want[1]:
+                problems.append(f"output line {i} has {len(got)} chars, expected {want[1]}")
+        elif got != want:
+            problems.append(f"output line {i} is {got!r}, expected {want!r}")
+    for text in h["EXPECT-ERROR"]:
+        if text not in err:
+            problems.append(f"error message does not contain {text!r}")
+    return problems
+
+
+def short(lines, limit=60):
+    shown = []
+    for l in lines:
+        shown.append(l if len(l) <= limit else f"{l[:20]}...({len(l)} chars)")
+    return ", ".join(shown) if shown else "(none)"
+
+
+def main():
+    files = sorted(glob.glob(os.path.join(HERE, "tests", "*.scw")))
+    rows, failures = [], 0
+    for path in files:
+        name = os.path.relpath(path, HERE)
+        h = read_header(path)
+        cmd = [sys.executable, os.path.join(HERE, "scw_run.py"), *shlex.split(h["ARGS"]), path]
+        r = subprocess.run(cmd, capture_output=True, text=True, cwd=HERE, timeout=120)
+        out_lines = r.stdout.splitlines()
+        err = r.stderr.strip()
+        problems = check(h, r.returncode, out_lines, err)
+        ok = not problems
+        failures += not ok
+        print(f"{'PASS' if ok else 'FAIL'}  {name}")
+        for p in problems:
+            print(f"        - {p}")
+        expected_out = [f"({w[1]}-digit number)" if isinstance(w, tuple) else w for w in h["EXPECT-STDOUT"]]
+        rows.append({
+            "name": name, "purpose": " ".join(h["PURPOSE"]), "predict": " ".join(h["PREDICT"]),
+            "args": h["ARGS"],
+            "expected": f"exit {h['EXPECT-EXIT']} ({EXIT_NAMES[h['EXPECT-EXIT']]}); output: "
+                        f"{short(expected_out)}" + (f"; error mentions: {'; '.join(h['EXPECT-ERROR'])}" if h["EXPECT-ERROR"] else ""),
+            "actual": f"exit {r.returncode} ({EXIT_NAMES.get(r.returncode, '?')}); output: {short(out_lines)}"
+                      + (f"; stderr: {err.splitlines()[0] if len(err.splitlines()) == 1 else ' / '.join(l.strip() for l in err.splitlines())}" if err else ""),
+            "result": "PASS" if ok else "FAIL: " + "; ".join(problems),
+        })
+
+    with open(os.path.join(HERE, "test_results.md"), "w", encoding="utf-8") as f:
+        f.write("# Mini-SCW Test Results\n\n")
+        f.write("Generated by `python3 run_tests.py`. Each row: purpose, input file, predicted "
+                "outcome, actual outcome, pass/fail.\n\n")
+        f.write(f"**{len(files) - failures} of {len(files)} tests passed.**\n\n")
+        for row in rows:
+            f.write(f"## {row['name']}\n\n")
+            f.write(f"- **Purpose:** {row['purpose']}\n")
+            if row["args"]:
+                f.write(f"- **Extra arguments:** `{row['args']}`\n")
+            f.write(f"- **Prediction:** {row['predict']}\n")
+            f.write(f"- **Expected:** {row['expected']}\n")
+            f.write(f"- **Actual:** {row['actual']}\n")
+            f.write(f"- **Result:** {row['result']}\n\n")
+
+    print(f"\n{len(files) - failures} of {len(files)} tests passed (details in test_results.md)")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,12 @@
+// PURPOSE: Safety limit - a loop that never ends, run with --max-steps 1000.
+//          The interpreter stops it, but that is a resource limit,
+//          not a proof that the program never halts.
+// ARGS: --max-steps 1000
+// PREDICT: stops with exit 4 and a SAFETY LIMIT message; no PRINT output.
+// EXPECT-EXIT: 4
+// EXPECT-ERROR: execution stopped after 1000 steps
+INTEGER spin = 0;
+WHILE (spin >= 0) {
+    spin = spin + 1;
+}
+PRINT spin;

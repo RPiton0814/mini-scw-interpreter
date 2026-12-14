@@ -1,0 +1,6 @@
+// Parse-tree example 2: IF/ELSE with a nested parenthesized expression
+IF (x > 2) {
+    PRINT x * (x - 1);
+} ELSE {
+    PRINT 0;
+}

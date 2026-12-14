@@ -1,0 +1,4 @@
+// PURPOSE: Boundary - a program with zero statements (comments only).
+// PREDICT: the grammar allows stmt_list -> ε, so it succeeds with no output.
+// EXPECT-EXIT: 0
+// (no statements below this line)

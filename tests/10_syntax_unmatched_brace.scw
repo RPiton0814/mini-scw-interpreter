@@ -1,0 +1,9 @@
+// PURPOSE: Syntax failure - unmatched brace; the error is only detectable at end of file.
+// PREDICT: syntax error saying the ELSE block opened on line 8 is never closed.
+// EXPECT-EXIT: 2
+// EXPECT-ERROR: missing '}' to close the block opened at line 8
+INTEGER x = 1;
+IF (x == 1) {
+    PRINT x;
+} ELSE {
+    PRINT 0;

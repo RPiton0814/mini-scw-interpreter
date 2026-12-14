@@ -1,0 +1,7 @@
+// PURPOSE: Syntax failure - every token is valid but the order is not:
+//          '=' used in a condition, where the grammar needs a relop.
+// PREDICT: syntax error at '=' on line 7, with a hint to use '=='.
+// EXPECT-EXIT: 2
+// EXPECT-ERROR: '=' is assignment; use '==' to compare
+INTEGER x = 3;
+IF (x = 3) { PRINT x; } ELSE { PRINT 0; }

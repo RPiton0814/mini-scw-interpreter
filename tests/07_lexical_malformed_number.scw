@@ -1,0 +1,7 @@
+// PURPOSE: Lexical failure - malformed number tokens, and reporting more than one error.
+// PREDICT: two lexical errors: '3.14.15' (multiple decimal points) and '9lives' (letters attached).
+// EXPECT-EXIT: 1
+// EXPECT-ERROR: multiple decimal points): '3.14.15'
+// EXPECT-ERROR: letters attached to number): '9lives'
+INTEGER pi = 3.14.15;
+INTEGER cat = 9lives;

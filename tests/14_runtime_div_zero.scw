@@ -1,0 +1,11 @@
+// PURPOSE: Semantic/runtime failure - division by zero where the zero is computed,
+//          so it cannot be seen just by looking for "/ 0" in the source.
+// PREDICT: prints 50, then a division-by-zero error on line 10; PRINT 999 never runs.
+// EXPECT-EXIT: 3
+// EXPECT-STDOUT: 50
+// EXPECT-ERROR: division by zero
+INTEGER a = 100;
+INTEGER b = a - 2 * 50;
+PRINT a / 2;
+PRINT a / b;
+PRINT 999;

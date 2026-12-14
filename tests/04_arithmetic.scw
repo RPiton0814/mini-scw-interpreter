@@ -1,0 +1,30 @@
+// PURPOSE: Arithmetic - precedence, left associativity, nested parentheses,
+//          negative results, and division that truncates toward zero.
+// PREDICT: see the comment on each line.
+// EXPECT-EXIT: 0
+// EXPECT-STDOUT: 11
+// EXPECT-STDOUT: 3
+// EXPECT-STDOUT: 2
+// EXPECT-STDOUT: 10
+// EXPECT-STDOUT: -7
+// EXPECT-STDOUT: 3
+// EXPECT-STDOUT: -3
+// EXPECT-STDOUT: -3
+// EXPECT-STDOUT: 3
+// EXPECT-STDOUT: 0
+// EXPECT-STDOUT: -6
+// EXPECT-STDOUT: 21
+PRINT 2 + 3 * 4 - 6 / 2;          // 2 + 12 - 3 = 11  (* and / first)
+PRINT 8 - 3 - 2;                  // (8 - 3) - 2 = 3, not 8 - (3 - 2) = 7
+PRINT 100 / 10 / 5;               // (100 / 10) / 5 = 2, not 100 / 2 = 50
+PRINT ((2 + 3) * (4 - (1 + 1)));  // 5 * 2 = 10  (nested parentheses)
+INTEGER small = 3;
+INTEGER big = 10;
+PRINT small - big;                // -7  (negative result)
+PRINT 7 / 2;                      // 3
+PRINT (0 - 7) / 2;                // -3  (toward zero, NOT -4)
+PRINT 7 / (0 - 2);                // -3
+PRINT (0 - 7) / (0 - 2);          // 3
+PRINT 1 / 2;                      // 0
+PRINT -(small + small);           // -6  (unary minus extension)
+PRINT (((((1 + 2) * (3 + 4))))); // 21 (deep nesting)
