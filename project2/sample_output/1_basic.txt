@@ -1,0 +1,85 @@
+============================================================
+SCW Lexical Analysis of: tests/1_basic.scw
+============================================================
+  Token: // Test 1: Basic Test Type: Comment (Single-line)          [line 1, col 1]
+  Token: // The example program from the SCW language handout. Type: Comment (Single-line)          [line 2, col 1]
+  Token: INTEGER        Type: Keyword                        [line 3, col 1]
+  Token: x              Type: Identifier                     [line 3, col 9]
+  Token: =              Type: Operator (Assignment)          [line 3, col 11]
+  Token: 0              Type: Number (Integer)               [line 3, col 13]
+  Token: ;              Type: Symbol (Semicolon)             [line 3, col 14]
+  Token: FLOAT          Type: Keyword                        [line 4, col 1]
+  Token: y              Type: Identifier                     [line 4, col 7]
+  Token: =              Type: Operator (Assignment)          [line 4, col 9]
+  Token: 0.0            Type: Number (Float)                 [line 4, col 11]
+  Token: ;              Type: Symbol (Semicolon)             [line 4, col 14]
+  Token: GET            Type: Keyword                        [line 5, col 1]
+  Token: x              Type: Identifier                     [line 5, col 5]
+  Token: ;              Type: Symbol (Semicolon)             [line 5, col 6]
+  Token: GET            Type: Keyword                        [line 6, col 1]
+  Token: y              Type: Identifier                     [line 6, col 5]
+  Token: ;              Type: Symbol (Semicolon)             [line 6, col 6]
+  Token: IF             Type: Keyword                        [line 7, col 1]
+  Token: (              Type: Symbol (Left parenthesis)      [line 7, col 4]
+  Token: x              Type: Identifier                     [line 7, col 5]
+  Token: ==             Type: Operator (Relational)          [line 7, col 7]
+  Token: 10             Type: Number (Integer)               [line 7, col 10]
+  Token: )              Type: Symbol (Right parenthesis)     [line 7, col 12]
+  Token: {              Type: Symbol (Left brace)            [line 7, col 14]
+  Token: PRINT          Type: Keyword                        [line 8, col 5]
+  Token: x              Type: Identifier                     [line 8, col 11]
+  Token: ;              Type: Symbol (Semicolon)             [line 8, col 12]
+  Token: x              Type: Identifier                     [line 9, col 5]
+  Token: =              Type: Operator (Assignment)          [line 9, col 7]
+  Token: x              Type: Identifier                     [line 9, col 9]
+  Token: +              Type: Operator (Arithmetic)          [line 9, col 11]
+  Token: 1              Type: Number (Integer)               [line 9, col 13]
+  Token: ;              Type: Symbol (Semicolon)             [line 9, col 14]
+  Token: }              Type: Symbol (Right brace)           [line 10, col 1]
+  Token: ELSE           Type: Keyword                        [line 10, col 3]
+  Token: {              Type: Symbol (Left brace)            [line 10, col 8]
+  Token: y              Type: Identifier                     [line 11, col 5]
+  Token: =              Type: Operator (Assignment)          [line 11, col 7]
+  Token: 5.5            Type: Number (Float)                 [line 11, col 9]
+  Token: ;              Type: Symbol (Semicolon)             [line 11, col 12]
+  Token: }              Type: Symbol (Right brace)           [line 12, col 1]
+  Token: WHILE          Type: Keyword                        [line 13, col 1]
+  Token: (              Type: Symbol (Left parenthesis)      [line 13, col 7]
+  Token: y              Type: Identifier                     [line 13, col 8]
+  Token: <              Type: Operator (Relational)          [line 13, col 10]
+  Token: 20             Type: Number (Integer)               [line 13, col 12]
+  Token: )              Type: Symbol (Right parenthesis)     [line 13, col 14]
+  Token: {              Type: Symbol (Left brace)            [line 13, col 16]
+  Token: y              Type: Identifier                     [line 14, col 5]
+  Token: =              Type: Operator (Assignment)          [line 14, col 7]
+  Token: y              Type: Identifier                     [line 14, col 9]
+  Token: +              Type: Operator (Arithmetic)          [line 14, col 11]
+  Token: 1              Type: Number (Integer)               [line 14, col 13]
+  Token: ;              Type: Symbol (Semicolon)             [line 14, col 14]
+  Token: }              Type: Symbol (Right brace)           [line 15, col 1]
+
+============================================================
+TOKEN COUNT SUMMARY
+============================================================
+Total Tokens: 54  (comments not counted)
+  Keywords:     8
+      ELSE                           1
+      FLOAT                          1
+      GET                            2
+      IF                             1
+      INTEGER                        1
+      PRINT                          1
+      WHILE                          1
+  Identifiers:  12
+  Operators:    9
+      Arithmetic                     2
+      Assignment                     5
+      Relational                     2
+  Numbers:      7
+      Float                          2
+      Integer                        5
+  Symbols:      18
+  Errors:       0
+  Comments:     2  (recognized, excluded from total)
+RESULT: no lexical errors
+

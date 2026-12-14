@@ -1,0 +1,28 @@
+digraph G { rankdir=LR; fontname="Helvetica"; labelloc=t; fontsize=18; node [fontname="Helvetica" shape=circle fixedsize=false width=0.8]; edge [fontname="Helvetica" fontsize=12]; start [shape=point width=0.15];
+node [width=1.0];
+label="Combined SCW Scanner (NFA built by epsilon-joining the token DFAs; longest match wins)\nAfter each accepted token the scanner returns to S. Whitespace/newline is skipped. Any character with no transition from S -> Invalid character error.";
+S [label="S"];
+start -> S [label="start"];
+ws [shape=doublecircle label="skip\nspace"];
+id [shape=doublecircle label="IDENT /\nKEYWORD"];
+n1 [shape=doublecircle label="INT"]; n2 [label="digits."]; n3 [shape=doublecircle label="FLOAT"];
+ar [shape=doublecircle label="ARITH\n+ - *"];
+sl [shape=doublecircle label="ARITH\n/"]; cm [shape=doublecircle label="COMMENT\n//..."];
+eq [shape=doublecircle label="ASSIGN\n="]; rel2 [shape=doublecircle label="REL\n== <= >= !="];
+lt [shape=doublecircle label="REL\n< >"]; nt [shape=doublecircle label="BOOL\n!"];
+an [shape=doublecircle label="BOOL\n&"]; bar [label="|"]; or [shape=doublecircle label="BOOL\n||"];
+sym [shape=doublecircle label="SYMBOL\n(){};"];
+err [shape=doubleoctagon label="ERROR\ninvalid\nchar" width=1.1];
+S -> ws [label="space tab \\n"]; ws -> ws [label="space tab \\n"];
+S -> id [label="letter"]; id -> id [label="letter digit _"];
+S -> n1 [label="digit"]; n1 -> n1 [label="digit"]; n1 -> n2 [label="."]; n2 -> n3 [label="digit"]; n3 -> n3 [label="digit"];
+S -> ar [label="+ - *"];
+S -> sl [label="/"]; sl -> cm [label="/"]; cm -> cm [label="not \\n"];
+S -> eq [label="="]; eq -> rel2 [label="="];
+S -> lt [label="< >"]; lt -> rel2 [label="="];
+S -> nt [label="!"]; nt -> rel2 [label="="];
+S -> an [label="&"];
+S -> bar [label="|"]; bar -> or [label="|"];
+S -> sym [label="( ) { } ;"];
+S -> err [label="other\n($ @ # % ...)"];
+}

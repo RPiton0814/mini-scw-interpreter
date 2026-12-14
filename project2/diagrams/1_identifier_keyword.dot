@@ -1,0 +1,9 @@
+digraph G { rankdir=LR; fontname="Helvetica"; labelloc=t; fontsize=18; node [fontname="Helvetica" shape=circle fixedsize=false width=0.8]; edge [fontname="Helvetica" fontsize=12]; start [shape=point width=0.15];
+label="DFA 1: Identifier / Keyword\nRegex: [A-Za-z][A-Za-z0-9_]*\nOn accept: if lexeme in {IF, ELSE, WHILE, PRINT, INTEGER, FLOAT, GET} -> Keyword, else -> Identifier";
+q0; q1 [shape=doublecircle label="q1\nIDENT"];
+dead [label="dead" style=dashed];
+start -> q0 [label="start"];
+q0 -> q1 [label="letter"];
+q1 -> q1 [label="letter, digit, _"];
+q0 -> dead [label="digit, _, other" style=dashed];
+}

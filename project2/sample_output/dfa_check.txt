@@ -1,0 +1,67 @@
+
+=== Identifier   regex: [A-Za-z][A-Za-z0-9_]*
+  'x'          DFA: accept (Identifier)      regex: accept  agree
+  'y1'         DFA: accept (Identifier)      regex: accept  agree
+  'total_sum'  DFA: accept (Identifier)      regex: accept  agree
+  'counter'    DFA: accept (Identifier)      regex: accept  agree
+  'a_'         DFA: accept (Identifier)      regex: accept  agree
+  '_a'         DFA: reject                   regex: reject  agree
+  '1x'         DFA: reject                   regex: reject  agree
+  'x.y'        DFA: reject                   regex: reject  agree
+  ''           DFA: reject                   regex: reject  agree
+  'Z9_9'       DFA: accept (Identifier)      regex: accept  agree
+  exhaustive check: 3906 strings over 'aZ0_.', length <= 5
+
+=== Number   regex: [0-9]+\.[0-9]+|[0-9]+
+  '10'         DFA: accept (Integer)         regex: accept  agree
+  '45.67'      DFA: accept (Float)           regex: accept  agree
+  '0'          DFA: accept (Integer)         regex: accept  agree
+  '0.0'        DFA: accept (Float)           regex: accept  agree
+  '12.'        DFA: reject                   regex: reject  agree
+  '.5'         DFA: reject                   regex: reject  agree
+  '1.2.3'      DFA: reject                   regex: reject  agree
+  '007'        DFA: accept (Integer)         regex: accept  agree
+  '3.x'        DFA: reject                   regex: reject  agree
+  ''           DFA: reject                   regex: reject  agree
+  exhaustive check: 1365 strings over '09.a', length <= 5
+
+=== Operator   regex: ==|!=|<=|>=|<|>|\|\||&|!|=|[+\-*/]
+  '=='         DFA: accept (Relational)      regex: accept  agree
+  '<='         DFA: accept (Relational)      regex: accept  agree
+  '>='         DFA: accept (Relational)      regex: accept  agree
+  '!='         DFA: accept (Relational)      regex: accept  agree
+  '||'         DFA: accept (Boolean)         regex: accept  agree
+  '=<'         DFA: reject                   regex: reject  agree
+  '=>'         DFA: reject                   regex: reject  agree
+  '|'          DFA: reject                   regex: reject  agree
+  '&&'         DFA: reject                   regex: reject  agree
+  '!'          DFA: accept (Boolean)         regex: accept  agree
+  '+'          DFA: accept (Arithmetic)      regex: accept  agree
+  '==='        DFA: reject                   regex: reject  agree
+  exhaustive check: 19608 strings over '=<>!|&+', length <= 5
+
+=== Symbol   regex: [(){};]
+  '('          DFA: accept (Symbol)          regex: accept  agree
+  ')'          DFA: accept (Symbol)          regex: accept  agree
+  '{'          DFA: accept (Symbol)          regex: accept  agree
+  '}'          DFA: accept (Symbol)          regex: accept  agree
+  ';'          DFA: accept (Symbol)          regex: accept  agree
+  '['          DFA: reject                   regex: reject  agree
+  '()'         DFA: reject                   regex: reject  agree
+  exhaustive check: 9331 strings over '(){};[', length <= 5
+
+=== Comment   regex: //[^\n]*
+  '//'         DFA: accept (Comment)         regex: accept  agree
+  '// hi'      DFA: accept (Comment)         regex: accept  agree
+  '//x // y'   DFA: accept (Comment)         regex: accept  agree
+  '/'          DFA: reject                   regex: reject  agree
+  '/ /'        DFA: reject                   regex: reject  agree
+  '//a\nb'     DFA: reject                   regex: reject  agree
+  exhaustive check: 1365 strings over '/ a\n', length <= 5
+
+Sample state trace for NUMBER on '45.67':
+    q0 -> q1 -> q1 -> q2 -> q3 -> q3
+Sample state trace for NUMBER on '12.' (rejected, ends in non-accepting q2):
+    q0 -> q1 -> q1 -> q2
+
+TOTAL MISMATCHES: 0

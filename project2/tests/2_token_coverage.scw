@@ -1,0 +1,18 @@
+// Test 2: Token Coverage Test
+// Every keyword, operator, number kind, symbol, identifier form, and a comment.
+INTEGER count = 0;
+FLOAT total_sum = 45.67;
+INTEGER y1 = 10;
+GET count;
+GET total_sum;
+WHILE (count <= 100 & !(total_sum >= 999.5)) {
+    total_sum = total_sum + count * 2 - y1 / 3;
+    IF (count != y1 || count > 50) {
+        PRINT total_sum;   // inline comment after a statement
+    } ELSE {
+        PRINT count;
+    }
+    count = count + 1;
+}
+IF (y1 < count) { PRINT y1; }
+IF (count == y1) { PRINT count; }

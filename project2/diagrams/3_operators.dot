@@ -1,0 +1,21 @@
+digraph G { rankdir=LR; fontname="Helvetica"; labelloc=t; fontsize=18; node [fontname="Helvetica" shape=circle fixedsize=false width=0.8]; edge [fontname="Helvetica" fontsize=12]; start [shape=point width=0.15];
+node [width=0.9];
+label="DFA 3: Operators (maximal munch)\nRegex: ==|!=|<=|>=|<|>|\\|\\||&|!|=|[+\\-*/]\nDouble circle = accept; label shows the token returned";
+q0;
+ar [shape=doublecircle label="ARITH"];
+eq [shape=doublecircle label="ASSIGN\n="];
+eqeq [shape=doublecircle label="REL\n=="];
+lt [shape=doublecircle label="REL\n<"]; le [shape=doublecircle label="REL\n<="];
+gt [shape=doublecircle label="REL\n>"]; ge [shape=doublecircle label="REL\n>="];
+nt [shape=doublecircle label="BOOL\n!"]; ne [shape=doublecircle label="REL\n!="];
+an [shape=doublecircle label="BOOL\n&"];
+bar [label="|"]; or [shape=doublecircle label="BOOL\n||"];
+start -> q0 [label="start"];
+q0 -> ar [label="+ - * /"];
+q0 -> eq [label="="]; eq -> eqeq [label="="];
+q0 -> lt [label="<"]; lt -> le [label="="];
+q0 -> gt [label=">"]; gt -> ge [label="="];
+q0 -> nt [label="!"]; nt -> ne [label="="];
+q0 -> an [label="&"];
+q0 -> bar [label="|"]; bar -> or [label="|"];
+}

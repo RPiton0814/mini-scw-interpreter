@@ -1,0 +1,23 @@
+// Test 5: Programmer's Choice / Stress Test - trying to make the lexer fail
+// a comment containing tokens and junk: IF x == 10 $$$ @@ 1.2.3 =< "str"
+INTEGER n=10;FLOAT f=1.5;//comment glued to code;PRINT n;
+WHILE(n>0){n=n-1;IF(n==5){PRINT n;}ELSE{f=f*2.0;}}
+// division vs comment: one slash is an operator, two start a comment
+n = n / 2; n = n/2;// still a comment
+n = n //2;
+// operator soup:  <== is <= then = ;  !== is != then = ;  ||| is || then |(error)
+IF (n <== f) { n = 1; }
+IF (n !== f) { n = 2; }
+IF (n ||| f) { n = 3; }
+// number glued to identifier and dot puzzles
+f = 1.5.5; f = 5..5; f = 2.f; n = 10x; n = x10;
+// minus sign is NOT part of a number: -5 is two tokens
+n = -5; f = -0.25; n = --n;
+// tabs and Windows-style line endings	are whitespace
+	INTEGER	tabbed	=	1;
+// unicode letters are not SCW letters
+INTEGER café = 1;
+// deeply nested braces and parens
+IF ((((n)))) {{{{ PRINT n; }}}}
+INTEGER crlf = 1;
+PRINT crlf;

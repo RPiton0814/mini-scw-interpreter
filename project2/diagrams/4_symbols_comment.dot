@@ -1,0 +1,5 @@
+digraph G { rankdir=LR; fontname="Helvetica"; labelloc=t; fontsize=18; node [fontname="Helvetica" shape=circle fixedsize=false width=0.8]; edge [fontname="Helvetica" fontsize=12]; start [shape=point width=0.15];
+label="DFA 4: Symbols   Regex: [(){};]          DFA 5: Comment   Regex: //[^\\n]*\n(note: a single '/' accepts as ARITH operator in DFA 3; the scanner tries the comment DFA first)";
+subgraph cluster_s { label="Symbols"; s0 [label="q0"]; s1 [shape=doublecircle label="q1\nSYMBOL"]; ss [shape=point width=0.15]; ss -> s0 [label="start"]; s0 -> s1 [label="( ) { } ;"]; }
+subgraph cluster_c { label="Comment"; c0 [label="q0"]; c1 [label="q1"]; c2 [shape=doublecircle label="q2\nCOMMENT"]; cs [shape=point width=0.15]; cs -> c0 [label="start"]; c0 -> c1 [label="/"]; c1 -> c2 [label="/"]; c2 -> c2 [label="any char\nexcept newline"]; }
+}

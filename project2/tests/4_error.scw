@@ -1,0 +1,15 @@
+// Test 4: Error Test - each line contains at least one lexical error
+INTEGER x = 10;
+INTEGER $cost = 5;           // invalid character: $
+FLOAT rate = 3.14.15;        // illegal number: multiple decimal points
+FLOAT half = 12.;            // illegal number: no digits after the point
+FLOAT tiny = .5;             // illegal number: no digits before the point
+INTEGER 9lives = 9;          // illegal number: digits followed by letters
+INTEGER _hidden = 1;         // invalid identifier: starts with underscore
+IF (x =< 10) { PRINT x; }    // invalid operator: =< (should be <=)
+IF (x => 10) { PRINT x; }    // invalid operator: => (should be >=)
+IF (x && x) { PRINT x; }     // invalid operator: && (SCW uses &)
+IF (x | x) { PRINT x; }      // invalid operator: single |
+PRINT "hello";               // invalid characters: string quotes
+x = x % 2; x = x ^ 2;        // invalid characters: % and ^
+arr[0] = 1; x = #5; @x;      // invalid characters: [ ] # @

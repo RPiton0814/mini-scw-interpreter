@@ -1,0 +1,11 @@
+digraph G { rankdir=LR; fontname="Helvetica"; labelloc=t; fontsize=18; node [fontname="Helvetica" shape=circle fixedsize=false width=0.8]; edge [fontname="Helvetica" fontsize=12]; start [shape=point width=0.15];
+label="DFA 2: Number (Integer and Float)\nRegex: [0-9]+ (Integer)  |  [0-9]+\\.[0-9]+ (Float)";
+q0; q1 [shape=doublecircle label="q1\nINT"]; q2 [label="q2\ndigits."]; q3 [shape=doublecircle label="q3\nFLOAT"];
+dead [label="dead" style=dashed];
+start -> q0 [label="start"];
+q0 -> q1 [label="digit"]; q1 -> q1 [label="digit"];
+q1 -> q2 [label="."]; q2 -> q3 [label="digit"]; q3 -> q3 [label="digit"];
+q0 -> dead [label=". / letter" style=dashed];
+q2 -> dead [label="non-digit\n(e.g. 12. -> ERROR)" style=dashed];
+q3 -> dead [label="."  style=dashed];
+}

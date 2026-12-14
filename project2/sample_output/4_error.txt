@@ -1,0 +1,156 @@
+============================================================
+SCW Lexical Analysis of: tests/4_error.scw
+============================================================
+  Token: // Test 4: Error Test - each line contains at least one lexical error Type: Comment (Single-line)          [line 1, col 1]
+  Token: INTEGER        Type: Keyword                        [line 2, col 1]
+  Token: x              Type: Identifier                     [line 2, col 9]
+  Token: =              Type: Operator (Assignment)          [line 2, col 11]
+  Token: 10             Type: Number (Integer)               [line 2, col 13]
+  Token: ;              Type: Symbol (Semicolon)             [line 2, col 15]
+  Token: INTEGER        Type: Keyword                        [line 3, col 1]
+  ** LEXICAL ERROR ** line 3, col 9: Invalid character: '$'
+  Token: cost           Type: Identifier                     [line 3, col 10]
+  Token: =              Type: Operator (Assignment)          [line 3, col 15]
+  Token: 5              Type: Number (Integer)               [line 3, col 17]
+  Token: ;              Type: Symbol (Semicolon)             [line 3, col 18]
+  Token: // invalid character: $ Type: Comment (Single-line)          [line 3, col 30]
+  Token: FLOAT          Type: Keyword                        [line 4, col 1]
+  Token: rate           Type: Identifier                     [line 4, col 7]
+  Token: =              Type: Operator (Assignment)          [line 4, col 12]
+  ** LEXICAL ERROR ** line 4, col 14: Illegal number format (multiple decimal points): '3.14.15'
+  Token: ;              Type: Symbol (Semicolon)             [line 4, col 21]
+  Token: // illegal number: multiple decimal points Type: Comment (Single-line)          [line 4, col 30]
+  Token: FLOAT          Type: Keyword                        [line 5, col 1]
+  Token: half           Type: Identifier                     [line 5, col 7]
+  Token: =              Type: Operator (Assignment)          [line 5, col 12]
+  ** LEXICAL ERROR ** line 5, col 14: Illegal number format (no digits after decimal point): '12.'
+  Token: ;              Type: Symbol (Semicolon)             [line 5, col 17]
+  Token: // illegal number: no digits after the point Type: Comment (Single-line)          [line 5, col 30]
+  Token: FLOAT          Type: Keyword                        [line 6, col 1]
+  Token: tiny           Type: Identifier                     [line 6, col 7]
+  Token: =              Type: Operator (Assignment)          [line 6, col 12]
+  ** LEXICAL ERROR ** line 6, col 14: Illegal number format (no digits before decimal point): '.5'
+  Token: ;              Type: Symbol (Semicolon)             [line 6, col 16]
+  Token: // illegal number: no digits before the point Type: Comment (Single-line)          [line 6, col 30]
+  Token: INTEGER        Type: Keyword                        [line 7, col 1]
+  ** LEXICAL ERROR ** line 7, col 9: Illegal number format (letters attached to number): '9lives'
+  Token: =              Type: Operator (Assignment)          [line 7, col 16]
+  Token: 9              Type: Number (Integer)               [line 7, col 18]
+  Token: ;              Type: Symbol (Semicolon)             [line 7, col 19]
+  Token: // illegal number: digits followed by letters Type: Comment (Single-line)          [line 7, col 30]
+  Token: INTEGER        Type: Keyword                        [line 8, col 1]
+  ** LEXICAL ERROR ** line 8, col 9: Invalid identifier (must start with a letter): '_hidden'
+  Token: =              Type: Operator (Assignment)          [line 8, col 17]
+  Token: 1              Type: Number (Integer)               [line 8, col 19]
+  Token: ;              Type: Symbol (Semicolon)             [line 8, col 20]
+  Token: // invalid identifier: starts with underscore Type: Comment (Single-line)          [line 8, col 30]
+  Token: IF             Type: Keyword                        [line 9, col 1]
+  Token: (              Type: Symbol (Left parenthesis)      [line 9, col 4]
+  Token: x              Type: Identifier                     [line 9, col 5]
+  ** LEXICAL ERROR ** line 9, col 7: Invalid operator: '=<'
+  Token: 10             Type: Number (Integer)               [line 9, col 10]
+  Token: )              Type: Symbol (Right parenthesis)     [line 9, col 12]
+  Token: {              Type: Symbol (Left brace)            [line 9, col 14]
+  Token: PRINT          Type: Keyword                        [line 9, col 16]
+  Token: x              Type: Identifier                     [line 9, col 22]
+  Token: ;              Type: Symbol (Semicolon)             [line 9, col 23]
+  Token: }              Type: Symbol (Right brace)           [line 9, col 25]
+  Token: // invalid operator: =< (should be <=) Type: Comment (Single-line)          [line 9, col 30]
+  Token: IF             Type: Keyword                        [line 10, col 1]
+  Token: (              Type: Symbol (Left parenthesis)      [line 10, col 4]
+  Token: x              Type: Identifier                     [line 10, col 5]
+  ** LEXICAL ERROR ** line 10, col 7: Invalid operator: '=>'
+  Token: 10             Type: Number (Integer)               [line 10, col 10]
+  Token: )              Type: Symbol (Right parenthesis)     [line 10, col 12]
+  Token: {              Type: Symbol (Left brace)            [line 10, col 14]
+  Token: PRINT          Type: Keyword                        [line 10, col 16]
+  Token: x              Type: Identifier                     [line 10, col 22]
+  Token: ;              Type: Symbol (Semicolon)             [line 10, col 23]
+  Token: }              Type: Symbol (Right brace)           [line 10, col 25]
+  Token: // invalid operator: => (should be >=) Type: Comment (Single-line)          [line 10, col 30]
+  Token: IF             Type: Keyword                        [line 11, col 1]
+  Token: (              Type: Symbol (Left parenthesis)      [line 11, col 4]
+  Token: x              Type: Identifier                     [line 11, col 5]
+  ** LEXICAL ERROR ** line 11, col 7: Invalid operator: '&&'
+  Token: x              Type: Identifier                     [line 11, col 10]
+  Token: )              Type: Symbol (Right parenthesis)     [line 11, col 11]
+  Token: {              Type: Symbol (Left brace)            [line 11, col 13]
+  Token: PRINT          Type: Keyword                        [line 11, col 15]
+  Token: x              Type: Identifier                     [line 11, col 21]
+  Token: ;              Type: Symbol (Semicolon)             [line 11, col 22]
+  Token: }              Type: Symbol (Right brace)           [line 11, col 24]
+  Token: // invalid operator: && (SCW uses &) Type: Comment (Single-line)          [line 11, col 30]
+  Token: IF             Type: Keyword                        [line 12, col 1]
+  Token: (              Type: Symbol (Left parenthesis)      [line 12, col 4]
+  Token: x              Type: Identifier                     [line 12, col 5]
+  ** LEXICAL ERROR ** line 12, col 7: Invalid operator: '|'
+  Token: x              Type: Identifier                     [line 12, col 9]
+  Token: )              Type: Symbol (Right parenthesis)     [line 12, col 10]
+  Token: {              Type: Symbol (Left brace)            [line 12, col 12]
+  Token: PRINT          Type: Keyword                        [line 12, col 14]
+  Token: x              Type: Identifier                     [line 12, col 20]
+  Token: ;              Type: Symbol (Semicolon)             [line 12, col 21]
+  Token: }              Type: Symbol (Right brace)           [line 12, col 23]
+  Token: // invalid operator: single | Type: Comment (Single-line)          [line 12, col 30]
+  Token: PRINT          Type: Keyword                        [line 13, col 1]
+  ** LEXICAL ERROR ** line 13, col 7: Invalid character: '"'
+  Token: hello          Type: Identifier                     [line 13, col 8]
+  ** LEXICAL ERROR ** line 13, col 13: Invalid character: '"'
+  Token: ;              Type: Symbol (Semicolon)             [line 13, col 14]
+  Token: // invalid characters: string quotes Type: Comment (Single-line)          [line 13, col 30]
+  Token: x              Type: Identifier                     [line 14, col 1]
+  Token: =              Type: Operator (Assignment)          [line 14, col 3]
+  Token: x              Type: Identifier                     [line 14, col 5]
+  ** LEXICAL ERROR ** line 14, col 7: Invalid character: '%'
+  Token: 2              Type: Number (Integer)               [line 14, col 9]
+  Token: ;              Type: Symbol (Semicolon)             [line 14, col 10]
+  Token: x              Type: Identifier                     [line 14, col 12]
+  Token: =              Type: Operator (Assignment)          [line 14, col 14]
+  Token: x              Type: Identifier                     [line 14, col 16]
+  ** LEXICAL ERROR ** line 14, col 18: Invalid character: '^'
+  Token: 2              Type: Number (Integer)               [line 14, col 20]
+  Token: ;              Type: Symbol (Semicolon)             [line 14, col 21]
+  Token: // invalid characters: % and ^ Type: Comment (Single-line)          [line 14, col 30]
+  Token: arr            Type: Identifier                     [line 15, col 1]
+  ** LEXICAL ERROR ** line 15, col 4: Invalid character: '['
+  Token: 0              Type: Number (Integer)               [line 15, col 5]
+  ** LEXICAL ERROR ** line 15, col 6: Invalid character: ']'
+  Token: =              Type: Operator (Assignment)          [line 15, col 8]
+  Token: 1              Type: Number (Integer)               [line 15, col 10]
+  Token: ;              Type: Symbol (Semicolon)             [line 15, col 11]
+  Token: x              Type: Identifier                     [line 15, col 13]
+  Token: =              Type: Operator (Assignment)          [line 15, col 15]
+  ** LEXICAL ERROR ** line 15, col 17: Invalid character: '#'
+  Token: 5              Type: Number (Integer)               [line 15, col 18]
+  Token: ;              Type: Symbol (Semicolon)             [line 15, col 19]
+  ** LEXICAL ERROR ** line 15, col 21: Invalid character: '@'
+  Token: x              Type: Identifier                     [line 15, col 22]
+  Token: ;              Type: Symbol (Semicolon)             [line 15, col 23]
+  Token: // invalid characters: [ ] # @ Type: Comment (Single-line)          [line 15, col 30]
+
+============================================================
+TOKEN COUNT SUMMARY
+============================================================
+Total Tokens: 112  (comments not counted)
+  Keywords:     16
+      FLOAT                          3
+      IF                             4
+      INTEGER                        4
+      PRINT                          5
+  Identifiers:  23
+  Operators:    11
+      Assignment                     11
+  Numbers:      11
+      Integer                        11
+  Symbols:      33
+  Errors:       18
+      Illegal number format (letters attached to number) 1
+      Illegal number format (multiple decimal points) 1
+      Illegal number format (no digits after decimal point) 1
+      Illegal number format (no digits before decimal point) 1
+      Invalid character              9
+      Invalid identifier (must start with a letter) 1
+      Invalid operator               4
+  Comments:     14  (recognized, excluded from total)
+RESULT: 18 lexical error(s) found
+

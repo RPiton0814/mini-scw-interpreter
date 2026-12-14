@@ -8,6 +8,15 @@ source.scw ─► lexer (Project 2 regex/DFA lexer) ─► tokens
            ─► tree-walking interpreter (global symbol table) ─► output
 ```
 
+## Background: Project 2
+Project 3 builds on **Project 2, "Building a Mini Lexical Analyzer"**. That project was a
+regex/DFA lexer for SCW (Simple Code called Wizard), which splits source code into keywords,
+operators, identifiers, numbers, symbols and comments, and reports invalid tokens by category.
+The original Project 2 submission is kept unchanged in [`project2/`](project2/README.md): the lexer,
+its DFA cross-check, five test files and their output, the DFA diagrams, and the report. Project 3's
+`scw/lexer.py` is that lexer with the **same token regexes**, plus a `lex()` function that feeds
+the parser. [`project2/README.md`](project2/README.md#how-project-3-reused-it) lists every change.
+
 ## Requirements
 - Python 3.8 or newer. It uses only the standard library, so there is nothing to install or compile.
 - Optional: Graphviz (`dot`), only needed to turn `--tree` output into images.
@@ -55,6 +64,7 @@ writes `test_results.md`, which lists the purpose, prediction, expected result, 
 | `tests/` | 22 test programs |
 | `examples/` | Programs used for the parse-tree figures |
 | `docs/` | Team report, parse trees, charter, templates, video outline |
+| `project2/` | Original Project 2 lexer submission (code, tests, outputs, DFA diagrams, report) |
 
 ## Mini-SCW summary
 - Statements: `INTEGER x = expr;`, `x = expr;`, `PRINT expr;`, and `IF (cond) { ... } ELSE { ... }` (ELSE is required).

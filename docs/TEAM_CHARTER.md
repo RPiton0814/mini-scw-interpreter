@@ -32,3 +32,4 @@ keep a dated log here: date, member, what changed (files/tests), and who reviewe
 | Date | Who | Change | Reviewed by |
 |---|---|---|---|
 | 2026-12-14 | Claude (AI assistant), committed by Rod | Added the initial project: Project 2 lexer integration (`lex()`), recursive-descent parser, interpreter, 22 tests and test runner, team report, parse-tree diagrams (commit `9d299eb`) | [team members] |
+| 2026-12-14 | Claude (AI assistant), committed by Rod | Added the original Project 2 lexer submission in `project2/` with a README describing it and how Project 3 reused it | [team members] |

@@ -1,0 +1,17 @@
+// Test 3: Boundary Test - edge cases that are still VALID SCW
+// no whitespace at all between tokens:
+INTEGER a=1;FLOAT b=2.5;IF(a==b){PRINT a;}ELSE{PRINT b;}
+// keyword prefixes/suffixes are identifiers, not keywords (maximal munch):
+INTEGER IFX = 0; INTEGER WHILEloop = 1; FLOAT PRINT_ = 0.5; GET INTEGER2;
+// keywords are case-sensitive, so these are identifiers:
+INTEGER if = 1; INTEGER While = 2; INTEGER Print = 3;
+// single-character identifier, long identifier, trailing underscore, digits:
+INTEGER z = 0; INTEGER a_very_long_identifier_name_with_digits_123 = 7; INTEGER z_ = 9;
+// numbers: zero, leading zeros, huge integer, float with many digits
+a = 0; a = 007; a = 123456789012345678901234567890; b = 0.000001; b = 3.14159265358979;
+// operator pairs written with and without spaces:
+IF (a<=b) { a = a- -1; }  IF (a >= b) { a = !a; }  IF (!(a!=b)) { a = a*b/a; }
+// '=' followed by '=' then '=': lexes as == then =
+a = a === b;
+// comment at end of file without a trailing newline -->
+// last line
