@@ -9,6 +9,9 @@ cd ~/Claude/Project3
 clear
 ```
 
+The scripts are executable, so `./scw_run.py` works directly. If you ever get "Permission denied",
+run `chmod +x scw_run.py run_tests.py` once, or put `python3` in front (`python3 scw_run.py ...`).
+
 ---
 
 ## 1. Intro (0:00–0:30)
@@ -36,7 +39,7 @@ end-of-file token, and stops the program if there's any lexical error."
 
 **Run:**
 ```bash
-python3 scw_run.py --tokens tests/01_basic_execution.scw
+./scw_run.py --tokens tests/01_basic_execution.scw
 ```
 **You'll see:** a token list (`INTEGER Keyword [line 7, col 1]`, …), then `5`, `12`, `17`.
 
@@ -52,7 +55,7 @@ then 12 after `a` is reassigned, then 17, because `a + b` is 12 plus 5."
 **Run:**
 ```bash
 cat tests/02_example_a_precedence.scw
-python3 scw_run.py tests/02_example_a_precedence.scw
+./scw_run.py tests/02_example_a_precedence.scw
 ```
 **You'll see:** `13`
 
@@ -72,7 +75,7 @@ the tree from left to right."
 
 **Run:**
 ```bash
-python3 scw_run.py tests/04_arithmetic.scw
+./scw_run.py tests/04_arithmetic.scw
 ```
 **You'll see:** `11 3 2 10 -7 3 -3 -3 3 0 -6 21` (one per line)
 
@@ -87,7 +90,7 @@ gives negative 3, not negative 4."
 
 **Run:**
 ```bash
-python3 scw_run.py tests/05_control_flow.scw
+./scw_run.py tests/05_control_flow.scw
 ```
 **You'll see:** `1 20 300 1 1 1 1 1 1 99`
 
@@ -99,7 +102,7 @@ is still visible after the block."
 
 **Run:**
 ```bash
-python3 scw_run.py tests/22_nested_control_flow.scw
+./scw_run.py tests/22_nested_control_flow.scw
 ```
 **You'll see:** `1 200 300 200 5 600`
 
@@ -113,7 +116,7 @@ WHILE is an extension beyond the required subset."
 
 **Run:**
 ```bash
-python3 scw_run.py tests/07_lexical_malformed_number.scw; echo "exit code: $?"
+./scw_run.py tests/07_lexical_malformed_number.scw; echo "exit code: $?"
 ```
 **You'll see:**
 ```
@@ -130,7 +133,7 @@ line and column. The program never reaches the parser, and the exit code is 1."
 
 **Run:**
 ```bash
-python3 scw_run.py tests/08_syntax_missing_semicolon.scw; echo "exit code: $?"
+./scw_run.py tests/08_syntax_missing_semicolon.scw; echo "exit code: $?"
 ```
 **You'll see:** `SYNTAX ERROR (program not run): line 6, col 15: missing ';' at the end of the declaration (found 'PRINT' instead)`, and `exit code: 2`
 
@@ -146,7 +149,7 @@ semicolon is missing, not to the PRINT on the next line. Nothing runs, and the e
 **Run:**
 ```bash
 cat tests/14_runtime_div_zero.scw
-python3 scw_run.py tests/14_runtime_div_zero.scw; echo "exit code: $?"
+./scw_run.py tests/14_runtime_div_zero.scw; echo "exit code: $?"
 ```
 **You'll see:** `50`, then `RUNTIME ERROR: line 10, col 9: division by zero`, then `exit code: 3`
 
@@ -158,7 +161,7 @@ PRINT 999 after it never runs."
 
 **Run:**
 ```bash
-python3 scw_run.py tests/19_conditional_declaration.scw; echo "exit code: $?"
+./scw_run.py tests/19_conditional_declaration.scw; echo "exit code: $?"
 ```
 **You'll see:** `0`, then `RUNTIME ERROR: line 11, col 7: use of undeclared variable 'bonus'`
 
@@ -172,7 +175,7 @@ never exists. Whether a variable is declared depends on which branch runs, so it
 
 **Run:**
 ```bash
-python3 run_tests.py
+./run_tests.py
 ```
 **You'll see:** a PASS line for each test, ending with `22 of 22 tests passed`
 
@@ -187,7 +190,7 @@ Test 16 checks this."
 
 **Run:**
 ```bash
-python3 scw_run.py --max-steps 1000 tests/18_safety_step_limit.scw; echo "exit code: $?"
+./scw_run.py --max-steps 1000 tests/18_safety_step_limit.scw; echo "exit code: $?"
 ```
 **You'll see:** `SAFETY LIMIT: … execution stopped after 1000 steps (safety limit, NOT a proof that the program never halts …)` and `exit code: 4`
 
