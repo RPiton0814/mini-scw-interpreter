@@ -1,8 +1,4 @@
 # Demo Video Outline (5–7 minutes, presented by Rod Piton)
-
-Solo project, so Rod presents every section. Run every command from the `Project3/` folder.
-Explain what each line of output means. Don't just run the commands.
-
 | Time | Section | What to say | Command |
 |---|---|---|---|
 | 0:00–0:30 | Intro | Name, course, project. One sentence on the pipeline: source → lexer → tokens → parser → syntax tree → interpreter → output. Mention that this was a solo project built with AI assistance (see the report's AI disclosure). | (title slide or README) |

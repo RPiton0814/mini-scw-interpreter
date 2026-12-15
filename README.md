@@ -63,7 +63,7 @@ writes `test_results.md`, which lists the purpose, prediction, expected result, 
 | `run_tests.py` | Test runner |
 | `tests/` | 22 test programs |
 | `examples/` | Programs used for the parse-tree figures |
-| `docs/` | Team report, parse trees, charter, templates, video outline and script |
+| `docs/` | Team report, parse trees, charter, templates, video outline |
 | `project2/` | Original Project 2 lexer submission (code, tests, outputs, DFA diagrams, report) |
 
 ## Mini-SCW summary
